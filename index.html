@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joining Chat...</title>
+</head>
+<body>
+    <h2>Launching IPv6 Chat...</h2>
+    <script>
+        // 1. Get the IP from the web link (e.g. ?ip=2405...)
+        const params = new URLSearchParams(window.location.search);
+        const ip = params.get("ip");
+
+        if (ip) {
+            // 2. Redirect to your Custom Scheme (Deep Link)
+            // This forces the phone to close Chrome and open YOUR App
+            window.location.href = "ipv6chat://connect?ip=" + ip;
+        } else {
+            document.body.innerHTML = "Error: No IP found in link.";
+        }
+    </script>
+</body>
+</html>
